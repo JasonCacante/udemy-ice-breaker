@@ -47,7 +47,9 @@
 #     )
 from langchain_core.prompts import PromptTemplate
 from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
 from dotenv import load_dotenv
+from langchain_core.output_parsers import StrOutputParser
 
 load_dotenv()
 
@@ -73,6 +75,7 @@ if __name__ == "__main__":
         template=summary_template,
     )
     llm = ChatOpenAI(model="gpt-3.5-turbo", temperature=0.0)
-    chain = summary_prompt | llm
+    # llm = ChatOllama(model="llama3")
+    chain = summary_prompt | llm | StrOutputParser()
     res = chain.invoke(input={"information": information})
     print(res)
