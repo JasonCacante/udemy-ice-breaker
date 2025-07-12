@@ -45,14 +45,34 @@
 #         ice_breakers,
 #         linkedin_data.get("photoUrl"),
 #     )
+from langchain_core.prompts import PromptTemplate
+from langchain_openai import ChatOpenAI
+from dotenv import load_dotenv
 
+load_dotenv()
+
+information = """
+Name: Jason Cacante
+Occupation: Software Engineer
+Location: San Francisco, CA
+Education: B.S. in Computer Science from Stanford University
+Skills: Python, JavaScript, React, Node.js
+Hobbies: Hiking, Photography, Playing Guitar
+LinkedIn: https://www.linkedin.com/in/jasoncacante
+Twitter: https://twitter.com/jasoncacante
+"""
 
 if __name__ == "__main__":
-    import os
-    from dotenv import load_dotenv
-
-    load_dotenv()
-
-    print("This script is intended to be run as a module, not directly.")
-    print(os.environ.get("OPENAI_API_KEY", "No API Key set."))
-    print(os.environ.get("TEST_ENV_VARIABLE", "No Test Environment Variable set."))
+    summary_template = """
+    given the infomration {information} about a person I want you to create:
+    1. A short summary
+    2. Two interesting facts about them
+    """
+    summary_prompt = PromptTemplate(
+        input_variables=["information"],
+        template=summary_template,
+    )
+    llm = ChatOpenAI(model="gpt-3.5-turbo", temperature=0.0)
+    chain = summary_prompt | llm
+    res = chain.invoke(input={"information": information})
+    print(res)
