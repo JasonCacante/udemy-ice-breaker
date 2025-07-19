@@ -10,7 +10,7 @@ def scrape_linkedin_profile(linkedin_profile_url: str, mock: bool = False):
     Manually scrape the information from the LinkedIn profile"""
 
     if mock:
-        linkedin_profile_url = "https://gist.githubusercontent.com/emarco177/859ec7d786b45d8e3e3f688c6c9139d8/raw/32f3c85b9513994c572613f2c8b376b633bfc43f/eden-marco-scrapin.json"
+        linkedin_profile_url = "https://gist.githubusercontent.com/JasonCacante/7f5c50fd06c22acdc93d13bcc8fba267/raw/bb3c55195dc9e3c9e016a2561c86faa400baab6e/jason-cacante-scrapin.json"
         response = requests.get(
             linkedin_profile_url,
             timeout=10,
@@ -40,6 +40,7 @@ def scrape_linkedin_profile(linkedin_profile_url: str, mock: bool = False):
 if __name__ == "__main__":
     print(
         scrape_linkedin_profile(
-            linkedin_profile_url="https://www.linkedin.com/in/eden-marco/"
+            linkedin_profile_url="https://www.linkedin.com/in/jasoncacante",
+            mock=False,
         ),
     )
