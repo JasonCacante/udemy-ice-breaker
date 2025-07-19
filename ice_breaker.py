@@ -50,6 +50,7 @@ from langchain_openai import ChatOpenAI
 from langchain_ollama import ChatOllama
 from dotenv import load_dotenv
 from langchain_core.output_parsers import StrOutputParser
+from third_parties.linkedin import scrape_linkedin_profile
 
 load_dotenv()
 
@@ -77,5 +78,9 @@ if __name__ == "__main__":
     llm = ChatOpenAI(model="gpt-3.5-turbo", temperature=0.0)
     # llm = ChatOllama(model="llama3")
     chain = summary_prompt | llm | StrOutputParser()
+    linkedin_data = scrape_linkedin_profile(
+        linkedin_profile_url="https://www.linkedin.com/in/jasoncacante",
+        mock=True,
+    )
     res = chain.invoke(input={"information": information})
     print(res)
