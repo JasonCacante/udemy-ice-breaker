@@ -17,8 +17,7 @@ load_dotenv()
 def lookup(name: str) -> str:
     llm = ChatOpenAI(
         temperature=0,
-        model_name="gpt-4o-mini",
-        openai_api_key=os.environ["OPENAI_API_KEY"],
+        model="gpt-4o-mini",
     )
     template = """given the full name {name_of_person} I want you to get it me a link to their Linkedin profile page.
                           Your answer should contain only a URL"""
@@ -44,3 +43,9 @@ def lookup(name: str) -> str:
 
     linked_profile_url = result["output"]
     return linked_profile_url
+
+
+if __name__ == "__main__":
+    name = "Jason Cacante which linkeding profile is like /jasoncacante"
+    linkedin_profile_url = lookup(name=name)
+    print(f"LinkedIn Profile URL for {name}: {linkedin_profile_url}")
