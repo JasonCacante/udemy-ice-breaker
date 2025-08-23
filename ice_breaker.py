@@ -51,6 +51,7 @@ from langchain_ollama import ChatOllama
 from dotenv import load_dotenv
 from langchain_core.output_parsers import StrOutputParser
 from third_parties.linkedin import scrape_linkedin_profile
+from agents.linkedin_lookup_agent import lookup as linkedin_lookup_agent
 
 load_dotenv()
 
@@ -65,9 +66,16 @@ LinkedIn: https://www.linkedin.com/in/jasoncacante
 Twitter: https://twitter.com/jasoncacante
 """
 
-if __name__ == "__main__":
+
+def ice_break_with(name: str) -> str:
+    """Generates a summary and interesting facts about a person."""
+    linkedin_url = linkedin_lookup_agent(name=name)
+    linkedin_data = scrape_linkedin_profile(
+        linkedin_profile_url=linkedin_url, mock=False
+    )
+
     summary_template = """
-    given the infomration {information} about a person I want you to create:
+    given the information {information} about a person I want you to create:
     1. A short summary
     2. Two interesting facts about them
     """
@@ -78,9 +86,12 @@ if __name__ == "__main__":
     llm = ChatOpenAI(model="gpt-3.5-turbo", temperature=0.0)
     # llm = ChatOllama(model="llama3")
     chain = summary_prompt | llm | StrOutputParser()
-    linkedin_data = scrape_linkedin_profile(
-        linkedin_profile_url="https://www.linkedin.com/in/jasoncacante",
-        mock=True,
-    )
-    res = chain.invoke(input={"information": information})
+    res = chain.invoke(input={"information": linkedin_data})
     print(res)
+    return res
+
+
+if __name__ == "__main__":
+    print("Starting ice breaker...")
+    ice_break_with(name="Jason Cacante who works in Agricapital S.A.S")
+    print("Ice breaker completed.")
