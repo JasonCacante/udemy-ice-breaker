@@ -24,9 +24,7 @@ def lookup(name: str) -> str:
         ),
     ]
 
-    prompt_template = PromptTemplate(
-        input_variables=["name_of_person"], template=template
-    )
+    prompt_template = PromptTemplate.from_template(template=template)
 
     react_prompt = hub.pull("hwchase17/react")
     agent = create_react_agent(
