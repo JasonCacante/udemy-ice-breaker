@@ -1,7 +1,8 @@
 import os
-from dotenv import load_dotenv
-import tweepy
+
 import requests
+import tweepy
+from dotenv import load_dotenv
 
 load_dotenv()
 
@@ -46,7 +47,6 @@ def scrape_user_tweets_mock(username="EdenEmarco177", num_tweets=5):
 
     tweet_list = []
     for tweet in tweets:
-
         tweet_dict = {}
         tweet_dict["text"] = tweet["text"]
         tweet_dict["url"] = f"https://twitter.com/{username}/status/{tweet['id']}"
@@ -56,6 +56,6 @@ def scrape_user_tweets_mock(username="EdenEmarco177", num_tweets=5):
 
 
 if __name__ == "__main__":
-
     tweets = scrape_user_tweets_mock(username="EdenEmarco177")
+    print(tweets)
     print(tweets)

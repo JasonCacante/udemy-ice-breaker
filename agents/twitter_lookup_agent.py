@@ -1,17 +1,17 @@
+from dotenv import load_dotenv
+from langchain import hub
+from langchain.agents import AgentExecutor, create_react_agent
 from langchain_core.prompts import PromptTemplate
 from langchain_core.tools import Tool
 from langchain_openai import ChatOpenAI
-from langchain import hub
-from langchain.agents import create_react_agent, AgentExecutor
 
-from dotenv import load_dotenv
 from tools.tools import get_profile_url_tavily
 
 load_dotenv()
 
 
 def lookup(name: str) -> str:
-    llm = ChatOpenAI(temperature=0, model_name="gpt-4o-mini")
+    llm = ChatOpenAI(temperature=0, model="gpt-4o-mini")
     template = """
        given the name {name_of_person} I want you to find a link to their Twitter/ X profile page, and extract from it their username
        In Your Final answer only the person's username
@@ -41,3 +41,9 @@ def lookup(name: str) -> str:
     twitter_username = result["output"]
 
     return twitter_username
+
+
+if __name__ == "__main__":
+    name = "Jason Cacante"
+    twitter_username = lookup(name=name)
+    print(f"Twitter username for {name}: {twitter_username}")
