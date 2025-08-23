@@ -1,4 +1,5 @@
 import os
+
 import requests
 from dotenv import load_dotenv
 
@@ -28,6 +29,8 @@ def scrape_linkedin_profile(linkedin_profile_url: str, mock: bool = False):
         )
 
     data = response.json().get("person")
+    if not data:
+        raise ValueError("No data found for the provided LinkedIn profile URL.")
     data = {
         k: v
         for k, v in data.items()
