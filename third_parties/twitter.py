@@ -51,6 +51,9 @@ def scrape_user_tweets_mock(username="EdenEmarco177", num_tweets=5):
         tweet_dict["text"] = tweet["text"]
         tweet_dict["url"] = f"https://twitter.com/{username}/status/{tweet['id']}"
         tweet_list.append(tweet_dict)
+        num_tweets -= 1
+        if num_tweets == 0:
+            break
 
     return tweet_list
 
