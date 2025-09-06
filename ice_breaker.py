@@ -39,6 +39,8 @@
 #         input={"information": linkedin_data, "twitter_posts": tweets}
 #     )
 
+from typing import Tuple
+
 from dotenv import load_dotenv
 from langchain_core.output_parsers import StrOutputParser
 
@@ -54,7 +56,7 @@ from langchain_openai import ChatOpenAI
 
 from agents.linkedin_lookup_agent import lookup as linkedin_lookup_agent
 from agents.twitter_lookup_agent import lookup as twitter_lookup_agent
-from output_parsers import summary_parser
+from output_parsers import Summary, summary_parser
 from third_parties.linkedin import scrape_linkedin_profile
 from third_parties.twitter import scrape_user_tweets, scrape_user_tweets_mock
 
@@ -72,7 +74,7 @@ Twitter: https://twitter.com/jasoncacante
 """
 
 
-def ice_break_with(name: str) -> str:
+def ice_break_with(name: str) -> Tuple[Summary, str]:
     """Generates a summary and interesting facts about a person."""
     linkedin_url = linkedin_lookup_agent(name=name)
     linkedin_data = scrape_linkedin_profile(
@@ -85,9 +87,9 @@ def ice_break_with(name: str) -> str:
         or twitter_username == ""
         or twitter_username is None
     ):
-        twitter_username = "@JasonCacante"
+        twitter_username = "JasonCacante"
 
-    tweets = scrape_user_tweets(username=twitter_username, num_tweets=5)
+    tweets = scrape_user_tweets_mock()
 
     summary_template = """
     given the information about a person from linkedin {information}, and twitter(x) posts {tweets}
@@ -108,9 +110,8 @@ def ice_break_with(name: str) -> str:
     llm = ChatOpenAI(model="gpt-3.5-turbo", temperature=0.0)
     # llm = ChatOllama(model="llama3")
     chain = summary_prompt | llm | summary_parser
-    res = chain.invoke(input={"information": linkedin_data, "tweets": tweets})
-    print(res)
-    return res
+    res: Summary = chain.invoke(input={"information": linkedin_data, "tweets": tweets})
+    return res, linkedin_data.get("photoUrl") or ""
 
 
 if __name__ == "__main__":
