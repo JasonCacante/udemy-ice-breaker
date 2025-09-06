@@ -54,6 +54,7 @@ from langchain_openai import ChatOpenAI
 
 from agents.linkedin_lookup_agent import lookup as linkedin_lookup_agent
 from agents.twitter_lookup_agent import lookup as twitter_lookup_agent
+from output_parsers import summary_parser
 from third_parties.linkedin import scrape_linkedin_profile
 from third_parties.twitter import scrape_user_tweets, scrape_user_tweets_mock
 
@@ -94,14 +95,19 @@ def ice_break_with(name: str) -> str:
     1. A short summary
     2. Two interesting facts about them
     Use both linkedin and twitter information to create the summary and facts.
+    Use both information from twitter (x) and linkedin
+    \n{format_instructions}
     """
     summary_prompt = PromptTemplate(
         input_variables=["information", "tweets"],
         template=summary_template,
+        partial_variables={
+            "format_instructions": summary_parser.get_format_instructions()
+        },
     )
     llm = ChatOpenAI(model="gpt-3.5-turbo", temperature=0.0)
     # llm = ChatOllama(model="llama3")
-    chain = summary_prompt | llm | StrOutputParser()
+    chain = summary_prompt | llm | summary_parser
     res = chain.invoke(input={"information": linkedin_data, "tweets": tweets})
     print(res)
     return res
