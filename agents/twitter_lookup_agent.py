@@ -1,3 +1,4 @@
+import re
 from dotenv import load_dotenv
 from langchain import hub
 from langchain.agents import AgentExecutor, create_react_agent
@@ -38,7 +39,13 @@ def lookup(name: str) -> str:
         input={"input": prompt_template.format_prompt(name_of_person=name)}
     )
 
-    twitter_username = result["output"]
+    raw_twitter_username = result["output"]
+    match = re.search(r"@(\w{1,15})", raw_twitter_username)
+
+    if match:
+        twitter_username = match.group(1)
+    else:
+        twitter_username = raw_twitter_username.strip()
 
     return twitter_username
 
